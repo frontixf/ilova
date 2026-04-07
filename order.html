@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontix - Zakaz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container pb-10">
+        <div class="flex items-center gap-3 mb-8">
+            <a href="home.html" style="font-size: 24px; text-decoration: none; color: black; display: block; width: 40px; height: 40px; text-align: center; border-radius: 10px; background: #fff; border: 1px solid #f0f0f0; ">←</a>
+            <h2 style="font-size: 20px; font-weight: 700;">Yangi buyurtma</h2>
+        </div>
+
+        <div class="glass-card" style="padding: 20px; margin-bottom: 20px; border-radius: 20px;">
+            <label style="display: block; color: #64748B; font-size: 14px; margin-bottom: 8px;">Xizmat turini tanlang</label>
+            <select id="serviceType" class="input-modern" style="appearance: none; -webkit-appearance: none; background: #FFF0F3 url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%22%20fill%3D%22none%22%20stroke%3D%22%23FF007F%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C/polyline%3E%3C/svg%3E') no-repeat right 15px center;">
+                <option value="Web sayt">Web sayt (dan $500)</option>
+                <option value="Telegram Bot">Telegram Bot (dan $200)</option>
+                <option value="Mobil ilova">Mobil ilova (dan $800)</option>
+                <option value="UI/UX Dizayn">UI/UX Dizayn (dan $300)</option>
+            </select>
+            
+            <label style="display: block; color: #64748B; font-size: 14px; margin-top: 20px; margin-bottom: 8px;">Loyiha haqida qisqacha</label>
+            <textarea id="orderDesc" class="input-modern" placeholder="Masalan: Mebel do'koni uchun mobil ilova..." style="height: 120px; resize: none; border-radius: 18px;"></textarea>
+            
+            <button id="sendBtn" onclick="sendOrder()" class="btn-neon" style="width: 100%; padding: 18px; border-radius: 18px; font-size: 16px; margin-top: 25px;">
+                Yuborish
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Telegram Sozlamalari (O'zingiznikini qo'ying) ---
+        const TG_TOKEN = "7953258414:AAH_XXXXXXXXXXXXXXX"; // O'z bot tokeningizni qo'ying
+        const CHAT_ID = "12345678"; // O'z chat ID-ingizni qo'ying
+
+        async function sendOrder() {
+            const service = document.getElementById('serviceType').value;
+            const desc = document.getElementById('orderDesc').value;
+            const name = localStorage.getItem('frontix_name');
+            const phone = localStorage.getItem('frontix_phone');
+            const btn = document.getElementById('sendBtn');
+            
+            if(!desc) { alert("Loyiha haqida yozing!"); return; }
+
+            btn.innerText = "Yuborilmoqda...";
+            btn.disabled = true;
+
+            // Xabar matni
+            const text = `
+🆕 *Yangi Buyurtma!*
+-----------------------
+👤 *Mijoz:* ${name}
+📞 *Tel:* ${phone}
+-----------------------
+🛠 *Xizmat:* ${service}
+📝 *Tavsif:* ${desc}
+-----------------------
+#FrontixApp #Order
+            `;
+
+            try {
+                // Telegram API'ga so'rov yuborish
+                const response = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: text,
+                        parse_mode: "Markdown"
+                    })
+                });
+
+                if (response.ok) {
+                    alert("Buyurtmangiz yuborildi! ✅\nTez orada bog'lanamiz.");
+                    window.location.href = 'home.html';
+                } else {
+                    alert("Xatolik! Bot tokeni noto'g'ri.");
+                    btn.innerText = "Yuborish"; btn.disabled = false;
+                }
+            } catch (e) {
+                alert("Internet aloqasini tekshiring.");
+                btn.innerText = "Yuborish"; btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontix - Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="flex items-center gap-4 mb-6 pt-4" style="display: flex; align-items: center; gap: 15px;">
+            <div style="width: 50px; height: 50px; background: var(--gradient-purple); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 20px;">F</div>
+            <div>
+                <h2 style="font-weight: 800; font-size: 18px;">Frontix Yordam</h2>
+                <p style="color: #00D1FF; font-size: 12px; font-weight: 600;">● Online</p>
+            </div>
+        </div>
+
+        <div id="chatDisplay" style="display: flex; flex-direction: column; gap: 15px; height: 60vh; overflow-y: auto; padding-bottom: 20px;">
+            <div class="msg-bot">Salom! Loyihangiz bo'yicha savollaringiz bo'lsa yozing, biz yordam berishga tayyormiz.</div>
+        </div>
+    </div>
+
+    <div style="position: fixed; bottom: 85px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; padding: 15px; background: var(--bg-main);">
+        <div style="display: flex; gap: 10px;">
+            <input type="text" id="userInput" class="input-purple" placeholder="Xabar yozing..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()" style="width: 55px; height: 55px; background: var(--gradient-purple); border: none; border-radius: 15px; color: white; font-size: 20px; cursor: pointer;">➤</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-item"><span class="nav-icon">🏠</span>Home</a>
+        <a href="portfolio.html" class="nav-item"><span class="nav-icon">📂</span>Ishlar</a>
+        <a href="chat.html" class="nav-item active"><span class="nav-icon">💬</span>Chat</a>
+        <a href="profil.html" class="nav-item"><span class="nav-icon">👤</span>Profil</a>
+    </nav>
+
+    <script>
+        const TG_TOKEN = "7953258414:AAH_XXXXXXXXXXXXXXX"; 
+        const CHAT_ID = "12345678";
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const display = document.getElementById('chatDisplay');
+            const text = input.value.trim();
+            const userName = localStorage.getItem('frontix_name') || 'Mijoz';
+
+            if (text === "") return;
+
+            // 1. Ekranda darhol ko'rsatish (Real-time effekt)
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'msg-mine';
+            msgDiv.innerText = text;
+            display.appendChild(msgDiv);
+
+            // Avtomatik pastga tushirish
+            display.scrollTop = display.scrollHeight;
+            input.value = "";
+
+            // 2. Telegramga yuborish (Sokin rejimda)
+            const fullMsg = `💬 *Yangi Chat Xabari*\n\n👤 Kimdan: ${userName}\n✉️ Xabar: ${text}`;
+            
+            fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: CHAT_ID, text: fullMsg, parse_mode: "Markdown" })
+            });
+        }
+    </script>
+</body>
+</html>

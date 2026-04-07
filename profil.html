@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontix - Profil</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-main text-white p-6">
+    <div class="flex items-center gap-4 mb-10">
+        <a href="home.html" class="p-2 bg-slate-900 rounded-full text-xl">←</a>
+        <h2 class="text-xl font-bold">Mening profilim</h2>
+    </div>
+
+    <div class="bg-slate-900/50 p-8 rounded-[2.5rem] border border-white/5 text-center">
+        <div class="w-24 h-24 bg-cyan-500 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl font-bold text-black shadow-lg shadow-cyan-500/20" id="avatar">
+            U
+        </div>
+        <h3 id="profName" class="text-2xl font-bold">Foydalanuvchi</h3>
+        <p id="profPhone" class="text-gray-500 mt-1">+998 00 000 00 00</p>
+        
+        <div class="mt-10 space-y-4">
+            <button class="w-full p-4 bg-white/5 rounded-2xl text-left flex justify-between">
+                <span>Sozlamalar</span> <span>></span>
+            </button>
+            <button onclick="logout()" class="w-full p-4 bg-red-500/10 text-red-500 rounded-2xl font-bold">
+                Tizimdan chiqish
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('profName').innerText = localStorage.getItem('f_name');
+        document.getElementById('profPhone').innerText = localStorage.getItem('f_phone');
+        document.getElementById('avatar').innerText = localStorage.getItem('f_name').charAt(0);
+        function logout() { localStorage.clear(); window.location.href = 'index.html'; }
+    </script>
+</body>
+</html>
